@@ -1,0 +1,84 @@
+﻿<Window x:Class="jozsibanakfodrasz.FoglalWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:jozsibanakfodrasz"
+        mc:Ignorable="d"
+        Title="FoglalWindow" Height="538" Width="800">
+    <Grid Background="#F8F9FA" Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!-- Cím -->
+            <RowDefinition Height="*" />
+            <!-- Űrlap -->
+            <RowDefinition Height="Auto" />
+            <!-- Gombok -->
+        </Grid.RowDefinitions>
+
+        <!-- Cím -->
+        <TextBlock Grid.Row="0" 
+                   Text="Ügyfél" 
+                   FontSize="36" 
+                   FontWeight="Bold" 
+                   HorizontalAlignment="Center" 
+                   Foreground="#2C3E50" 
+                   Margin="0,0,0,30"/>
+
+        <!-- Beviteli mezők (Egymás alatt) -->
+        <StackPanel Grid.Row="1" VerticalAlignment="Top">
+
+            <!-- Név -->
+            <TextBlock Text="Név:" FontSize="16" FontWeight="SemiBold" Foreground="#34495E" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtNev" FontSize="16" Padding="8" Margin="0,0,0,15" BorderBrush="#BDC3C7" BorderThickness="1"/>
+
+            <!-- Telefonszám -->
+            <TextBlock Text="Telefonszám:" FontSize="16" FontWeight="SemiBold" Foreground="#34495E" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtTelefon" FontSize="16" Padding="8" Margin="0,0,0,15" BorderBrush="#BDC3C7" BorderThickness="1"/>
+
+            <!-- Fiú vagy Lány -->
+            <TextBlock Text="Fiú vagy Lány:" FontSize="16" FontWeight="SemiBold" Foreground="#34495E" Margin="0,0,0,5"/>
+            <ComboBox x:Name="cmbNem" FontSize="16" Padding="8" Margin="0,0,0,15" BorderBrush="#BDC3C7">
+                <ComboBoxItem Content="Fiú" IsSelected="True"/>
+                <ComboBoxItem Content="Lány"/>
+            </ComboBox>
+
+            <!-- Dátum és Időpont -->
+            <TextBlock Text="Dátum és Időpont:" FontSize="16" FontWeight="SemiBold" Foreground="#34495E" Margin="0,0,0,5"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+                <!-- Dátumválasztó -->
+                <DatePicker x:Name="dpDatum" Grid.Column="0" FontSize="16" Padding="5" BorderBrush="#BDC3C7"/>
+                <!-- Időpontválasztó -->
+                <ComboBox x:Name="cmbIdopont" Grid.Column="2" FontSize="16" Padding="8" BorderBrush="#BDC3C7">
+                    <ComboBoxItem Content="08:00" IsSelected="True"/>
+                    <ComboBoxItem Content="09:00"/>
+                    <ComboBoxItem Content="10:00"/>
+                    <ComboBoxItem Content="11:00"/>
+                    <ComboBoxItem Content="13:00"/>
+                    <ComboBoxItem Content="14:00"/>
+                    <ComboBoxItem Content="15:00"/>
+                </ComboBox>
+            </Grid>
+        </StackPanel>
+
+        <!-- Alsó Gombok -->
+        <Grid Grid.Row="2" Margin="0,30,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Content="Regisztráció" FontSize="14" FontWeight="Bold" Padding="10" Background="#2ECC71" Foreground="White" Click="Regisztracio_Click"/>
+            <Button Grid.Column="2" Content="Mégse" FontSize="14" FontWeight="Bold" Padding="10" Background="#95A5A6" Foreground="White" Click="Megse_Click"/>
+            <Button Grid.Column="4" Content="Kilépés" FontSize="14" FontWeight="Bold" Padding="10" Background="#E74C3C" Foreground="White" Click="Kilepes_Click"/>
+        </Grid>
+    </Grid>
+</Window>

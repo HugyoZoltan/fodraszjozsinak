@@ -1,0 +1,82 @@
+﻿<Window x:Class="jozsibanakfodrasz.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:jozsibanakfodrasz"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Background="#F8F9FA">
+        <Grid.RowDefinitions>
+            <!-- A cím sora -->
+            <RowDefinition Height="Auto" />
+            <!-- A tartalom sora -->
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Főcím -->
+        <TextBlock Grid.Row="0" 
+                   Text="Fodrászat" 
+                   FontSize="42" 
+                   FontWeight="Bold" 
+                   HorizontalAlignment="Center" 
+                   Margin="0,30,0,20" 
+                   Foreground="#2C3E50"/>
+
+        <!-- Alsó rész: Kép és Gombok -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Bal oldal: Kép helye -->
+            <Border Grid.Column="0" 
+                    BorderBrush="#BDC3C7" 
+                    BorderThickness="2" 
+                    Margin="40,10,20,40" 
+                    CornerRadius="15" 
+                    Background="White">
+                <Grid>
+                    <!-- Ide majd beírhatod a képed forrását, ha megvan: -->
+                    <!-- <Image Source="kepek/fodraszat.jpg" Stretch="UniformToFill" Margin="5"/> -->
+                    <TextBlock Text="[Ide jön a kép]" 
+                               HorizontalAlignment="Center" 
+                               VerticalAlignment="Center" 
+                               Foreground="#95A5A6" 
+                               FontSize="18"/>
+                </Grid>
+            </Border>
+
+            <!-- Jobb oldal: Gombok -->
+            <StackPanel Grid.Column="1" 
+                        VerticalAlignment="Center" 
+                        Margin="20,0,40,40">
+
+                <Button Content="Foglal" 
+                        FontSize="24" 
+                        Padding="15" 
+                        Margin="0,0,0,20" 
+                        Background="#3498DB" 
+                        Foreground="White" 
+                        Click="Foglal_Click" />
+
+                <Button Content="Lekérdez" 
+                        FontSize="24" 
+                        Padding="15" 
+                        Margin="0,0,0,20" 
+                        Background="#2ECC71" 
+                        Foreground="White" 
+                        Click="Lekerdez_Click" />
+
+                <Button Content="Kilép" 
+                        FontSize="24" 
+                        Padding="15" 
+                        Background="#E74C3C" 
+                        Foreground="White" 
+                        Click="Kilep_Click" />
+
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
